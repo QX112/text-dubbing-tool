@@ -19,10 +19,11 @@ static class Launcher
 
         string pyw = Path.Combine(baseDir, @"runtime\python\pythonw.exe");
         if (!File.Exists(pyw)) pyw = "pythonw.exe";
-        string script = Path.Combine(baseDir, "tts_server.py");
+        string script = Path.Combine(baseDir, "start_dubbing.py");
+        if (!File.Exists(script)) script = Path.Combine(baseDir, "tts_server.py");
         if (!File.Exists(script))
         {
-            MessageBox.Show("找不到 tts_server.py，请把整个「配音工具」文件夹解压完整后再启动。", "文字朗读 · 配音工具",
+            MessageBox.Show("找不到 start_dubbing.py / tts_server.py，请把整个工具文件夹解压完整后再启动。", "文字朗读 · 配音工具",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }

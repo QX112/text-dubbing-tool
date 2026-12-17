@@ -4,4 +4,6 @@ Set sh = CreateObject("WScript.Shell")
 base = fso.GetParentFolderName(WScript.ScriptFullName)
 pyw = base & "\runtime\python\pythonw.exe"
 If Not fso.FileExists(pyw) Then pyw = "pythonw.exe"
-sh.Run """" & pyw & """ """ & base & "\tts_server.py"""", 0, False
+script = base & "\start_dubbing.py"
+If Not fso.FileExists(script) Then script = base & "\tts_server.py"
+sh.Run """" & pyw & """ """ & script & """", 0, False
