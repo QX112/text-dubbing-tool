@@ -1,17 +1,27 @@
-# 文字朗读 · 配音工具
+# 文字朗读 · 配音工具 / Text Dubbing Tool
 
-一个跑在本机的 Windows 文字转语音 / 配音工作台：浏览器页面 + 桌面「配音 · 音效」拖拽窗，配合在线音效库，可以把生成的 mp3 直接拖进剪映时间线。所有音频、配置和缓存都只保存在自己电脑上。
+**一个跑在本机的 Windows 文字转语音 / 配音工作台，专为剪映桌面版配音工作流设计。**
 
-## 功能
+浏览器页面 + 桌面「配音 · 音效」拖拽窗 + 在线音效库，生成的 mp3 和音效可以直接拖进剪映时间线；所有音频、配置和缓存都只保存在自己电脑上。
 
-- **文字转语音**：基于 `edge-tts`，内置 300+ 微软音色（含 14 个中文音色），支持语速、音调、音量调节。
-- **响度拉齐**：默认用 ffmpeg + numpy 把成品拉到 −15.5 LUFS，放进剪辑软件不用再手动拉音量；也可以关掉保留原声。
-- **按行批量**：一行一条台词，三路并发；文件命名 `[前缀_]朗读人_文字.mp3`，写进 MP3 标签（标题 / 朗读人 / 音色 / 语速），重名自动加 `_2`、`_3`。
-- **试听与结果卡片**：生成结果带圆形播放键、可拖动进度条和时间；支持另存为、定位文件、复制原文字。
-- **桌面拖拽窗**：置顶小窗，分「配音」「音效」两页；支持单选、Ctrl 多选、框选、拖进度条试听；按住卡片把真实 mp3 拖进剪映（只有点右下角「切到剪映」或开始拖拽时才切剪映，避免误跳）。
-- **在线音效库**：接入开源 CC0 音效库 `wyzowl/sfx-kit`（320 条），可按中文分类 / 关键词搜索、在线试听，一键下载转 mp3 存进本地「音效库」。
-- **自定义音色**：后台 JSON 或接口管理音色别名；也可接任何 OpenAI 兼容的 `/v1/audio/speech` 接口（OpenAI、兼容网关、本地 GPT-SoVITS / IndexTTS / CosyVoice 等）。
-- **AI / 程序接口**：`GET /api/tts` 直接返回 mp3 字节流，`POST /api/tts` 返回 JSON；所有接口带 CORS，详见 [AI接口说明.md](AI接口说明.md) 或运行后的 `/api/docs`。
+A local Windows text-to-speech (TTS) and dubbing workspace built for the Jianying (剪映专业版) desktop editing workflow. Generate voice-over MP3s in a browser UI, preview and manage a CC0 sound-effects library in a floating desktop panel, then drag real MP3 files straight into your Jianying timeline. Everything stays on your own computer.
+
+## 功能 / Features
+
+- **文字转语音 / Text-to-speech**：基于 `edge-tts`，内置 300+ 微软音色（含 14 个中文音色），支持语速、音调、音量调节。
+- **响度拉齐 / Loudness normalization**：默认用 ffmpeg + numpy 把成品拉到 −15.5 LUFS，放进剪辑软件不用再手动拉音量；也可以关掉保留原声。
+- **按行批量 / Batch by line**：一行一条台词，三路并发；文件命名 `[前缀_]朗读人_文字.mp3`，写进 MP3 标签（标题 / 朗读人 / 音色 / 语速），重名自动加 `_2`、`_3`。
+- **试听与结果卡片 / Preview cards**：生成结果带圆形播放键、可拖动进度条和时间；支持另存为、定位文件、复制原文字。
+- **剪映桌面拖拽工作流 / Jianying desktop drag-and-drop**：置顶拖拽窗分「配音」「音效」两页；支持单选、Ctrl 多选、框选、拖进度条试听；按住卡片把真实 mp3 直接拖进剪映（只有点右下角「切到剪映」或开始拖拽时才把剪映切到前台，避免误跳）。拖出的是真实 mp3 文件，可直接放进剪映时间线。
+- **在线音效库 / Online SFX library**：接入开源 CC0 音效库 `wyzowl/sfx-kit`（320 条），可按中文分类 / 关键词搜索、在线试听，一键下载转 mp3 存进本地「音效库」。
+- **自定义音色 / Custom voices**：后台 JSON 或接口管理音色别名；也可接任何 OpenAI 兼容的 `/v1/audio/speech` 接口（OpenAI、兼容网关、本地 GPT-SoVITS / IndexTTS / CosyVoice 等）。
+- **AI / 程序接口 / HTTP API**：`GET /api/tts` 直接返回 mp3 字节流，`POST /api/tts` 返回 JSON；所有接口带 CORS，详见 [AI接口说明.md](AI接口说明.md) 或运行后的 `/api/docs`。
+
+## 适用场景 / Who is it for
+
+- 用剪映桌面版做短视频、口播、解说、课程或产品视频，需要快速批量生成配音并拖进时间线的创作者；
+- 想把 TTS 接进自己的脚本、工作流或第三方程序的开发者（自带本地 HTTP API）；
+- 需要本地音效库、不想在多个网站之间来回下载素材的剪辑用户。
 
 ## 环境要求
 
@@ -39,10 +49,10 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 # 4. 启动（启动后自动打开 http://127.0.0.1:8765/）
 .\启动配音工具.bat
 # 或者
-python tts_server.py
+python start_dubbing.py
 ```
 
-没有编译 `.exe` 时，`python tts_server.py` 仍可正常使用网页与 AI 接口；需要桌面拖拽窗时运行一次 `build.ps1`（生成 `drag_panel.exe` 和 `启动配音工具.exe`；想换图标可把 `icon.ico` 放到根目录再编译）。服务端也保留了 `drag_panel.ps1` 作为旧版备用拖拽窗。
+没有编译 `.exe` 时，`python start_dubbing.py`（或 `python tts_server.py`）仍可正常使用网页与 AI 接口；需要桌面拖拽窗时运行一次 `build.ps1`（生成 `drag_panel.exe` 和 `启动配音工具.exe`；想换图标可把 `icon.ico` 放到根目录再编译）。服务端也保留了 `drag_panel.ps1` 作为旧版备用拖拽窗。
 
 启动后：
 
@@ -84,6 +94,7 @@ curl "http://127.0.0.1:8765/api/sfx/online?limit=20"
 ```
 ├─ index.html            主页面（深色界面 + 配音 + 音效库）
 ├─ tts_server.py         本地服务：页面 + TTS + AI 接口 + 在线音效代理
+├─ start_dubbing.py      推荐启动入口（带端口占用保护）
 ├─ drag_panel.cs         桌面「配音 · 音效」拖拽窗源码（WinForms 自绘）
 ├─ drag_panel.ps1        旧版备用拖拽窗（PowerShell）
 ├─ 启动配音工具.cs         静默启动器源码
