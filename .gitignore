@@ -1,0 +1,27 @@
+# 运行环境（体积大，自行准备 Python + ffmpeg）
+/runtime/
+
+# 生成的音频与参考素材（隐私：绝不提交）
+/生成音频/*
+!/生成音频/.gitkeep
+/参考音频/
+*.wav.tmp
+
+# 本地音效（默认只保留目录；在线下载 / 自己添加的音效不自动提交）
+/音效库/*
+!/音效库/.gitkeep
+
+# 缓存、日志、临时文件
+/_sfx_cache/
+/server.log
+panel_debug*
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+*.lnk
+
+# 编译产物（由 build.ps1 生成）
+/drag_panel.exe
+/启动配音工具.exe
+/icon.ico
